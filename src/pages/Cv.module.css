@@ -1,0 +1,89 @@
+.cv {
+    width: 100%;
+    max-width: 860px;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 20px;
+}
+
+.cv :global(.markdownFile) {
+    padding-top: 0;
+}
+
+.cv :global(.markdown-content) h1 {
+    margin-bottom: 4px;
+}
+
+.cv :global(.markdown-content) h1 + p {
+    margin-top: 0;
+}
+
+.cv :global(.markdown-content) h3 {
+    margin-bottom: 2px;
+}
+
+.cv :global(.markdown-content) h3 + p {
+    margin-top: 0;
+    color: var(--text-700);
+}
+
+.cv :global(.markdown-content) ul {
+    margin-top: 4px;
+}
+
+@media (max-width: 1100px) {
+    .actions {
+        padding-right: 20px;
+    }
+}
+
+@media print {
+    .cv {
+        max-width: none;
+        font-size: 10.5pt;
+        line-height: 1.3;
+    }
+
+    .cv :global(.markdownFile) {
+        padding: 0;
+    }
+
+    .cv :global(.markdown-content) h1 {
+        font-size: 22pt;
+        margin-top: 0;
+    }
+
+    .cv :global(.markdown-content) h2 {
+        font-size: 13pt;
+        margin: 6px 0 2px;
+        break-after: avoid;
+    }
+
+    .cv :global(.markdown-content) h3 {
+        font-size: 11pt;
+        margin: 6px 0 0;
+        break-after: avoid;
+    }
+
+    .cv :global(.markdown-content) p,
+    .cv :global(.markdown-content) ul {
+        margin: 2px 0;
+    }
+
+    .cv :global(.markdown-content) ul {
+        padding-left: 18px;
+    }
+
+    .cv :global(.markdown-content) hr {
+        margin: 6px 0;
+        border: none;
+        border-top: 1px solid #ccc;
+    }
+
+    .cv :global(.markdown-content) a {
+        text-decoration: none;
+    }
+}

@@ -10,30 +10,36 @@
 
 Loom je planer izgrađen oko tri koncepta: **ciljevi (Goals)**, **aktivnosti (Activities)** i **pojavljivanja (Occurrences)**. Njegovo temeljno pravilo je da nikad ne traži da bilježite cijeli život. Nema mehanizma za raspoređivanje niti statistike koja dijeli s duljinom dana, pa san, posao i putovanje nikad ne moraju biti uneseni i ništa ne daje pogrešan rezultat kad podaci nedostaju. Kalendar je vizualizacija i brz način dodavanja, a ne planer.
 
+<img src="/content/projects/loom/daily_plan.png" alt="Loom dnevni plan" style="max-width: 480px">
+
+*Dnevni plan: današnji raspored, nadolazeći rokovi i zadaci bez termina.*
+
 ---
 
 ## Značajke  
 
 -   **Aktivnosti i pojavljivanja**:  
-    Aktivnost je definicija za višekratnu upotrebu s opcionalnim ciljem, kategorijom i predloškom popisa podzadataka. Pojavljivanje je jedna instanca aktivnosti u vremenu: slobodno, planirano, s rokom ili u vremenskom rasponu. Stanje kašnjenja računa se na poslužitelju, a uz aktivnosti podržani su i jednokratni događaji.
+    Aktivnost je nešto što radite više puta, s opcionalnim ciljem, kategorijom i popisom podzadataka. Svaki put kad je planirate ili napravite je pojavljivanje, koje može biti bez termina, planirano, s rokom ili u vremenskom rasponu.
 
 -   **Ciljevi**:  
-    Ciljevi imaju status (Focus, Active, Bench, Closed) uz korisnički definirano tvrdo ograničenje broja istovremenih focus ciljeva. *Milestone* ciljevi prate ponderirane kontrolne točke s prstenom napretka, dok *ongoing* ciljevi prikazuju heatmapu završenih aktivnosti kroz 280 dana.
+    Milestone ciljevi prate ponderirane kontrolne točke s prstenom napretka, a ongoing ciljevi prikazuju heatmapu završenih aktivnosti kroz 280 dana. Ograničenje broja ciljeva u fokusu pomaže zadržati jasne prioritete.
 
 -   **Dnevni plan i kalendar**:  
-    Dnevni raspored za ono što je danas važno te kalendar s prikazom dana, 3 dana i tjedna za vizualizaciju i brzo dodavanje pojavljivanja.
+    Dnevni raspored za ono što je danas važno te kalendar s prikazom dana, 3 dana i tjedna za brzo dodavanje.
 
--   **Kategorije i uvidi**:  
-    Kategorije označene bojama grupiraju aktivnosti, a uvidi prikazuju utrošeno vrijeme po aktivnosti i kategoriji, zbrojeno samo nad onim što ste odlučili zabilježiti.
-
--   **Ispravna semantika dana**:  
-    Dani se određuju na poslužitelju prema vremenskoj zoni korisnika i podesivoj granici dana, pa unos u 02:30 može pripadati prethodnom danu.
-
--   **Sigurna autentifikacija**:  
-    JWT access tokeni kratkog vijeka s rotirajućim refresh tokenima spremljenima kao hashevi i isporučenima u httpOnly kolačićima.
+-   **Dani prilagođeni vašem ritmu**:  
+    Dani prate vašu vremensku zonu i podesivu granicu dana, pa unos u 02:30 i dalje može pripadati prethodnom danu.
 
 -   **Web i Android**:  
-    Ista React aplikacija poslužuje se iz API-ja u Dockeru i pakira pomoću Capacitora kao nativna Android aplikacija.
+    Ista React aplikacija radi u pregledniku i kao nativna Android aplikacija putem Capacitora.
+
+<img src="/content/projects/loom/goals.png" alt="Ciljevi s heatmapom kroz 280 dana" style="max-width: 480px">
+
+*Ciljevi grupirani po statusu, s heatmapom trajnog cilja.*
+
+![Tjedni kalendar](/content/projects/loom/calendar.png)
+
+*Tjedni prikaz, s nadolazećim rokovima na vrhu.*
 
 ---
 

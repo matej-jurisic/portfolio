@@ -4,6 +4,10 @@ import Stack from "../ui/ui_stack/Stack";
 
 const projects: ProjectInfo[] = [
     {
+        name: "amplify",
+        pathName: "amplify",
+    },
+    {
         name: "lvgl_f32c",
         pathName: "lvgl_f32c",
     },
@@ -18,10 +22,6 @@ const projects: ProjectInfo[] = [
     {
         name: "sdn_ztn_imunes",
         pathName: "sdn_ztn_imunes"
-    },
-    {
-        name: "photo_competition",
-        pathName: "photo_competition"
     },
     {
         name: "loom",

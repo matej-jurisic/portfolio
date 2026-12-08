@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import Controls from "../components/c_controls/Controls";
 import Navigation from "../components/c_navigation/Navigation";
+import Cv from "../pages/Cv";
 import Experience from "../pages/Experience";
 import Frontpage from "../pages/Frontpage";
 import PostDetails from "../pages/PostDetails";
@@ -23,7 +24,9 @@ function App() {
 
     return (
         <>
-            {<Navigation />}
+            <div className="no-print">
+                <Navigation />
+            </div>
             <div id="application">
                 <Routes>
                     <Route path="/" element={<Frontpage />} />
@@ -35,10 +38,13 @@ function App() {
                     />
                     <Route path="/blog" element={<PostList />} />
                     <Route path="/blog/:postName" element={<PostDetails />} />
+                    <Route path="/cv" element={<Cv />} />
                     <Route path="*" element={<Navigate to="/" />} />
                 </Routes>
             </div>
-            {<Controls />}
+            <div className="no-print">
+                <Controls />
+            </div>
         </>
     );
 }

@@ -1,127 +1,105 @@
-# lvgl_f32c
+# LVGL na FPGA pločici ULX3S
 
-**Adaptacija LVGL bilioteke za ULX3S pločicu koristeći F32C procesor**
+**Moj završni rad: prilagodba grafičke biblioteke LVGL za FPGA pločicu sa softverskim procesorom.**
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-lvgl__f32c-blue?logo=github)](https://github.com/matej-jurisic/lvgl_f32c)
 
 ---
 
-## Uvod
+## Pregled
 
-Kao rezultat rada dostupan je „lvgl_f32c.h“ API koji omogućuje korištenje LVGL biblioteke na ULX3S pločici pomoću 3 jednostavna koraka:
+[LVGL](https://lvgl.io/) je C biblioteka otvorenog koda za izradu grafičkih sučelja na mikrokontrolerima. [ULX3S](https://radiona.org/ulx3s/) je FPGA pločica otvorenog koda koju su razvili Radiona.org i FER, a [F32C](https://github.com/f32c/f32c) je 32-bitna softverska procesorska jezgra koja na njoj izvršava C kod. LVGL nije radio na ovoj platformi, pa je cilj rada bio napisati potrebne upravljačke funkcije za hardver i sakriti ih iza jednostavnog API-ja.
 
-1. Poziv inicijalizacijske funkcija na početku programa
-2. Registracija objekta koji predstavlja jedan LVGL zaslon
-3. Periodični poziv upravljačke funkcije
-
-Implementirajući funkcionalnost razvijenu u radu, korisnik ne mora razmišljati o implementacijskim detaljima upravljačkih funkcija, nego se može fokusirati na razvoj svoje UI aplikacije
-
----
-
-## Značajke / Funkcionalnosti
-
--   **Prikaz LVGL komponenti**: Ostvaren je prikaz LVGL komponenti koji se lako može testirati postojećim primjerima i demo aplikacijama dostupnim u LVGL biblioteci.
--   **Korištenje prekidne rutine za tajmer**: Kao jednu od optimizacija koristi se prekidna rutina koja ažurira vrijednost unutarnjeg tajmera.
--   **Nadzor performansi**: Dostupan je prikaz ključnih podataka o performansama aplikacije poput prosječnog broja osvježavanja zaslona, zauzetosti memorije, i vremena potrebnog do prvog crtanja.
--   **Tri spremnika za iscrtavanje**: Kako bi se postiglo iscrtavanje bez treperenja uz DMA prijenos, koriste se dva spremnika dostupna u F32C bibliotekama, uz dodatni LVGL generirani spremnik.
--   **Učitavanje slika sa SD kartice**: Ostvaren je prikaz slika spremljenih na SD kartici.
-
----
-
-## API Dizajn (lvgl_f32c.h)
+Rezultat je `lvgl_f32c.h`. Za prikaz LVGL sučelja dovoljna su tri poziva:
 
 ```c
-// Uključi ili isključi informativne poruke
-#define LV_F32C_ENABLE_LOGS 1
+lv_f32c_init();
 
-// Koristi nadzor performansi
-#define LV_F32C_SHOW_PERFORMANCE_MONITOR 1
+lv_display_t *display = lv_display_create(fb_hdisp, fb_vdisp);
+lv_f32c_register_display(display);
 
-// Definiraj mapiranje ULX3S tipki na LVGL akcije
-#define LV_F32C_BTN_ROT_A LV_KEY_ENTER
-#define LV_F32C_BTN_ROT_B LV_KEY_NEXT
-#define LV_F32C_BTN_CENTER LV_KEY_PREV
-#define LV_F32C_BTN_UP LV_KEY_UP
-#define LV_F32C_BTN_DOWN LV_KEY_DOWN
-#define LV_F32C_BTN_LEFT LV_KEY_LEFT
-#define LV_F32C_BTN_RIGHT LV_KEY_RIGHT
-
-// Log funkcije
-#define LV_F32C_LOG_ERR(fmt, ...) fprintf(stderr, "LVGL F32C (Error): " fmt "\n", ##__VA_ARGS__)
-#define LV_F32C_LOG_INFO(fmt, ...) fprintf(stderr, "LVGL F32C (Info): " fmt "\n", ##__VA_ARGS__)
-#define LV_F32C_LOG_WARNING(fmt, ...) fprintf(stderr, "LVGL F32C (Warning): " fmt "\n", ##__VA_ARGS__)
-
-/**
- * @brief Postavi LVGL za F32C.
- */
-void lv_f32c_init(void);
-
-/**
- * @brief Registrira display.
- * @param display Pokazivač na LVGL display objekt.
- * @return 0 ako uspješno, -1 ako greška.
- */
-int lv_f32c_register_display(lv_display_t *display);
-
-/**
- * @brief Procesira LVGL timer handler.
- */
-void lv_f32c_timer_handler(void);
-
-/**
- * @brief Odgađa rad programa za određen broj milisekundi.
- * @param ms Trajanje odgađanja u milisekundama.
- */
-void lv_f32c_msleep(uint32_t ms);
-
-/**
- * @brief Registrira ulazne uređaje.
- * @return Pokazivač na LVGL input device objekt.
- */
-lv_indev_t *lv_f32c_register_inputs(void);
-
-/**
- * @brief Inicijalizira vezu sa SD karticom.
- * @return 0 ako uspješno, -1 ako greška.
- */
-int lv_f32c_init_sd_card();
-
-/**
- * @brief Inicijalizira opisnik slike.
- * @param img_dsc Pokazivač na (static) opisnik slike.
- * @param width Širina slike.
- * @param height Visina slike.
- */
-void lv_f32c_init_image_dsc(lv_image_dsc_t *img_dsc, int width, int height);
-
-/**
- * @brief Oslobađa resurse koje opisnik slike zauzme.
- * @param img_dsc Pokazivač na opisnik slike.
- */
-void lv_f32c_free_image_dsc(lv_image_dsc_t *img_dsc);
-
-/**
- * @brief Učitava sliku iz datoteke na zaslon.
- * @param screen Pokazivač na LVGL zaslon objekt.
- * @param image_dsc Pokazivač na opisnik slike.
- * @param filename Putanja do slike na SD kartici.
- * @return Pokazivač na stvoreni LVGL objekt, NULL ako greška.
- */
-lv_obj_t *lv_f32c_load_image(lv_obj_t *screen, lv_image_dsc_t *image_dsc, const char *filename);
-
+while (1) {
+    lv_f32c_timer_handler();
+    lv_f32c_msleep(5);
+}
 ```
+
+![LVGL na pločici ULX3S s prikazom performansi](/content/projects/lvgl_f32c/demo.jpg)
+
+*LVGL primjer na pločici ULX3S preko HDMI-ja, s ugrađenim prikazom FPS-a i zauzeća memorije.*
+
+---
+
+## Kako radi
+
+-   **Crtanje izravno u video memoriju**:
+    LVGL crta izravno u spremnik u SDRAM memoriji iz kojeg čita video kontroler pločice. Kad je slika gotova, upravljačka funkcija samo usmjeri DMA video kontrolera na nju, pa se pikseli nikad ne kopiraju.
+
+-   **Bez treperenja uz tri spremnika**:
+    Crtanje u spremnik koji je trenutno na zaslonu uzrokuje treperenje. LVGL izmjenjuje dva F32C spremnika i dodatni LVGL spremnik, pa nikad ne crta u sliku koja se prikazuje.
+
+-   **Prekid tajmera svake 1 ms**:
+    LVGL mora znati koliko je vremena prošlo. Umjesto radnog čekanja, CPU registri COUNT i COMPARE generiraju prekid svake milisekunde, a procesor između prekida miruje.
+
+-   **Prikaz performansi**:
+    Opcionalni prikaz na zaslonu pokazuje FPS, vrijeme između iscrtavanja, vrijeme do prvog iscrtavanja i zauzeće memorije, što je omogućilo mjerenje svake optimizacije.
+
+-   **Slike i unos**:
+    Slike se učitavaju sa SD kartice, uz skriptu koja PNG slike pretvara u RGB565 format boje. Sedam tipki na pločici mapirano je na LVGL akcije.
+
+Ispravio sam i upozorenja prevoditelja koja se javljaju u dva LVGL primjera kad je logiranje isključeno.
+
+<img src="/content/projects/lvgl_f32c/architecture.png" alt="Arhitektura LVGL aplikacije na ULX3S" style="max-width: 520px">
+
+*Kako LVGL_F32C povezuje LVGL s hardverom: prekid tajmera pokreće LVGL sat, a gotove slike idu na zaslon preko DMA video kontrolera.*
+
+---
+
+## Performanse
+
+Performanse sam mjerio ugrađenim LVGL testom (`lv_demo_benchmark`), uvodeći jednu po jednu optimizaciju, i usporedio rezultate s objavljenim rezultatima drugih platformi ([ESP32](https://gitee.com/du-jianmin/esp-bsp/blob/master/components/esp_lvgl_port/docs/performance.md), [STM32](https://forum.lvgl.io/t/whats-your-benchmark-result/12073/6)).
+
+**Testne platforme**
+
+| | CPU | Rezolucija prikaza | Spremnik za crtanje |
+| --- | --- | --- | --- |
+| **F32C na ULX3S** | 90 MHz | 1280×720 | 640×360 (udvostručeni pikseli) |
+| ESP32-S3 RGB LCD | 160 MHz | 800×480 | 800×480 |
+| ESP32 8080 LCD | 160 MHz | 800×480 | 800×50 |
+| STM32H723 LTDC | 550 MHz | 800×480 | 800×40 |
+
+**Prosječni FPS, uz dodavanje jedne po jedne optimizacije**
+
+| | **F32C na ULX3S** | ESP32-S3 | ESP32 | STM32H723 |
+| --- | --- | --- | --- | --- |
+| Osnovna konfiguracija | **18** | 9 | 17 | 82* |
+| + optimizacija prevoditelja | **21** | 9 | 18 | |
+| + CPU na 240 MHz | – | 11 | 21 | |
+| + LVGL period osvježavanja 10 ms | **28** | 11 | 41 | |
+
+*\*Nije poznato koje su optimizacije korištene.*
+
+Konačni rezultat je prosječnih **28 FPS na 720p**, uz 98% iskorištenosti procesora. Scene s mnogo animiranih komponenti padale su na 5–10 FPS, što je glavni prostor za poboljšanje.
+
+---
+
+## Ograničenja
+
+-   Unos je ograničen na sedam tipki na pločici. Sljedeći korak bili bi zasloni osjetljivi na dodir i tipkovnice.
+-   Slike je potrebno pretvoriti u RGB565 prije kopiranja na SD karticu. LVGL može sam dekodirati PNG, ali za to treba registrirati datotečni sustav i priručnu memoriju za slike, pa sam zadržao jednostavniji pristup.
 
 ---
 
 ## Korištene Tehnologije / Alati
 
--   **Programsko okruženje**: ULX3S, F32C, LVGL
--   **Programski alati**: make
--   **Programski jezici**: C
+-   **Hardver**: ULX3S (Lattice ECP5 FPGA), F32C softverski procesor (MIPS)
+-   **Softver**: C, LVGL 9.3.0, FatFs, make
+-   **Alati**: Python (pretvorba slika), Lattice Diamond, ujprog
 
 ---
 
-## Instalacija / Pokretanje
+<details>
+<summary><strong>Upute za instalaciju</strong></summary>
 
 1. Dohvatiti F32C
 
@@ -200,11 +178,12 @@ lv_obj_t *lv_f32c_load_image(lv_obj_t *screen, lv_image_dsc_t *image_dsc, const 
     ujprog -t -e <ime>.bin
     ```
 
+</details>
+
 ---
 
 Autor: _Matej Jurišić_  
-Email: [mjurisic812@gmail.com](mailto:mjurisic812@gmail.com)
-
+Email: [mjurisic812@gmail.com](mailto:mjurisic812@gmail.com)  
 Datum: 17/06/2025  
 Licenca: MIT  
 Repozitorij: [github.com/matej-jurisic/lvgl_f32c](https://github.com/matej-jurisic/lvgl_f32c)

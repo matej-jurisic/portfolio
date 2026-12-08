@@ -86,3 +86,62 @@ a:link {
         font-size: 13px;
     }
 }
+
+@page {
+    size: A4;
+    margin: 15mm 16mm;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    html,
+    body,
+    #root {
+        height: auto;
+        width: auto;
+        overflow: visible;
+        display: block;
+        background: #fff;
+        color: #0d0d0d;
+    }
+
+    #application {
+        width: 100%;
+        height: auto;
+        padding: 0;
+        display: block;
+    }
+
+    a:visited,
+    a:link {
+        color: #0d0d0d;
+    }
+}
+
+.markdown-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.9em;
+}
+
+.markdown-content th,
+.markdown-content td {
+    padding: 6px 12px;
+    border: 1px solid var(--background-200);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.markdown-content th {
+    background-color: var(--background-100);
+}
+
+.markdown-content tbody tr:nth-child(even) {
+    background-color: var(--transparent);
+}

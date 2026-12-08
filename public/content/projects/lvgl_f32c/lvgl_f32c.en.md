@@ -1,6 +1,6 @@
-# lvgl_f32c
+# LVGL on the ULX3S FPGA board
 
-**LVGL adaptation for ULX3S Board Using F32C processor**
+**My bachelor's thesis: porting the LVGL graphics library to an FPGA board running a soft-core CPU.**
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-lvgl__f32c-blue?logo=github)](https://github.com/matej-jurisic/lvgl_f32c)
 
@@ -8,120 +8,98 @@
 
 ## Overview
 
-As a result of this work, the "lvgl_f32c.h" API is available, enabling the use of the LVGL library on the ULX3S board through 3 simple steps:
+[LVGL](https://lvgl.io/) is an open source C library for building graphical interfaces on microcontrollers. [ULX3S](https://radiona.org/ulx3s/) is an open source FPGA board developed by Radiona.org together with FER, and [F32C](https://github.com/f32c/f32c) is a 32-bit soft-core CPU that runs C code on it. LVGL didn't run on this setup, so the goal of the thesis was to write the hardware drivers it needs and hide them behind a simple API.
 
-1. Calling the initialization function at the beginning of the program
-2. Registering an object that represents a single LVGL display
-3. Periodically calling the handler function
-
-By implementing the functionality developed in this work, the user doesn't have to consider the implementation details of the handler functions but can focus on developing their UI application
-
----
-
-## Features
-
--   **LVGL Component Display**: LVGL component display has been achieved, which can be easily tested with existing examples and demo applications available in the LVGL library.
--   **Timer Interrupt Routine Usage**: An interrupt routine is used as one of the optimizations to update the internal timer value.
--   **Performance Monitoring**: Display of key application performance data is available, such as average screen refresh rate, memory usage, and time to first draw.
--   **Three Drawing Buffers**: To achieve flicker-free drawing with DMA transfer, two buffers available in F32C libraries are used, along with an additional LVGL-generated buffer.
--   **Image Loading from SD Card**: Display of images stored on an SD card has been achieved.
-
----
-
-## API Design (lvgl_f32c.h)
+The result is `lvgl_f32c.h`. Getting an LVGL interface on screen takes three calls:
 
 ```c
-// Enable or disable logging
-#define LV_F32C_ENABLE_LOGS 1
+lv_f32c_init();
 
-// Use performance monitor
-#define LV_F32C_SHOW_PERFORMANCE_MONITOR 1
+lv_display_t *display = lv_display_create(fb_hdisp, fb_vdisp);
+lv_f32c_register_display(display);
 
-// Define which ulx3s buttons are mapped to which LVGL keys
-#define LV_F32C_BTN_ROT_A LV_KEY_ENTER
-#define LV_F32C_BTN_ROT_B LV_KEY_NEXT
-#define LV_F32C_BTN_CENTER LV_KEY_PREV
-#define LV_F32C_BTN_UP LV_KEY_UP
-#define LV_F32C_BTN_DOWN LV_KEY_DOWN
-#define LV_F32C_BTN_LEFT LV_KEY_LEFT
-#define LV_F32C_BTN_RIGHT LV_KEY_RIGHT
-
-// Logging functions
-#define LV_F32C_LOG_ERR(fmt, ...) fprintf(stderr, "LVGL F32C (Error): " fmt "\n", ##__VA_ARGS__)
-#define LV_F32C_LOG_INFO(fmt, ...) fprintf(stderr, "LVGL F32C (Info): " fmt "\n", ##__VA_ARGS__)
-#define LV_F32C_LOG_WARNING(fmt, ...) fprintf(stderr, "LVGL F32C (Warning): " fmt "\n", ##__VA_ARGS__)
-
-/**
- * @brief Initializes LVGL for f32c.
- */
-void lv_f32c_init(void);
-
-/**
- * @brief Registers a display.
- * @param display Pointer to the LVGL display object.
- * @return 0 on success, -1 on failure.
- */
-int lv_f32c_register_display(lv_display_t *display);
-
-/**
- * @brief Handles LVGL timer processing.
- */
-void lv_f32c_timer_handler(void);
-
-/**
- * @brief Delays execution for a specified number of milliseconds.
- * @param ms The delay duration in milliseconds.
- */
-void lv_f32c_msleep(uint32_t ms);
-
-/**
- * @brief Registers input devices (currently only the keypad) with LVGL.
- * @return Pointer to the LVGL input device object.
- */
-lv_indev_t *lv_f32c_register_inputs(void);
-
-/**
- * @brief Initializes SD card functionality for LVGL F32C.
- * @return 0 on success, -1 on failure.
- */
-int lv_f32c_init_sd_card();
-
-/**
- * @brief Initializes an LVGL image descriptor with specified dimensions.
- * @param img_dsc Pointer to the (static) image descriptor to initialize.
- * @param width Width of the image.
- * @param height Height of the image.
- */
-void lv_f32c_init_image_dsc(lv_image_dsc_t *img_dsc, int width, int height);
-
-/**
- * @brief Frees resources associated with an LVGL image descriptor.
- * @param img_dsc Pointer to the image descriptor to free.
- */
-void lv_f32c_free_image_dsc(lv_image_dsc_t *img_dsc);
-
-/**
- * @brief Loads an image from a file onto an LVGL screen.
- * @param screen Pointer to the LVGL screen object.
- * @param image_dsc Pointer to the image descriptor.
- * @param filename Path to the image file.
- * @return Pointer to the created LVGL image object, or NULL on failure.
- */
-lv_obj_t *lv_f32c_load_image(lv_obj_t *screen, lv_image_dsc_t *image_dsc, const char *filename);
-
+while (1) {
+    lv_f32c_timer_handler();
+    lv_f32c_msleep(5);
+}
 ```
+
+![LVGL running on the ULX3S with the performance monitor on screen](/content/projects/lvgl_f32c/demo.jpg)
+
+*An LVGL demo running on the ULX3S over HDMI, with the built-in performance monitor showing FPS and memory usage.*
+
+---
+
+## How It Works
+
+-   **Drawing straight into video memory**:
+    LVGL draws directly into the SDRAM framebuffer that the board's video controller reads from. When a frame is finished, the driver only has to point the video controller's DMA at it, so no pixels are ever copied.
+
+-   **Flicker-free with three buffers**:
+    Drawing into the buffer that is currently on screen causes flicker. LVGL alternates between the two F32C framebuffers, plus a third LVGL buffer, so it never draws into the frame being displayed.
+
+-   **A 1 ms timer interrupt**:
+    LVGL needs to know how much time has passed. Instead of a busy-wait loop, the CPU's COUNT and COMPARE registers fire an interrupt every millisecond, and the CPU sleeps between interrupts.
+
+-   **Performance monitor**:
+    An optional overlay shows FPS, time between frames, time to first frame and memory usage, which made it possible to measure every optimisation.
+
+-   **Images and input**:
+    Images are loaded from an SD card, with a script that converts PNGs into the board's RGB565 colour format. The board's seven buttons are mapped to LVGL keys.
+
+I also fixed compiler warnings that appear in two LVGL examples when logging is disabled.
+
+<img src="/content/projects/lvgl_f32c/architecture.png" alt="Architecture of an LVGL application on the ULX3S" style="max-width: 520px">
+
+*How LVGL_F32C connects LVGL to the hardware: the timer interrupt feeds LVGL's clock, and finished frames go to the screen through the video controller's DMA (diagram labels are in Croatian).*
+
+---
+
+## Performance
+
+I measured performance with LVGL's built-in benchmark (`lv_demo_benchmark`), applying one optimisation at a time, and compared the results with published numbers for other boards ([ESP32](https://gitee.com/du-jianmin/esp-bsp/blob/master/components/esp_lvgl_port/docs/performance.md), [STM32](https://forum.lvgl.io/t/whats-your-benchmark-result/12073/6)).
+
+**Test setups**
+
+| | CPU | Output resolution | Draw buffer |
+| --- | --- | --- | --- |
+| **F32C on ULX3S** | 90 MHz | 1280×720 | 640×360 (pixel-doubled) |
+| ESP32-S3 RGB LCD | 160 MHz | 800×480 | 800×480 |
+| ESP32 8080 LCD | 160 MHz | 800×480 | 800×50 |
+| STM32H723 LTDC | 550 MHz | 800×480 | 800×40 |
+
+**Average FPS, adding one optimisation at a time**
+
+| | **F32C on ULX3S** | ESP32-S3 | ESP32 | STM32H723 |
+| --- | --- | --- | --- | --- |
+| Base configuration | **18** | 9 | 17 | 82* |
+| + compiler optimisation | **21** | 9 | 18 | |
+| + CPU at 240 MHz | – | 11 | 21 | |
+| + 10 ms LVGL refresh period | **28** | 11 | 41 | |
+
+*\*Optimisations used are unknown.*
+
+The final result was an average of **28 FPS at 720p**, with the CPU at 98% load. Scenes with many animated components dropped to 5–10 FPS, which is the main area left to improve.
+
+---
+
+## Limitations
+
+-   Input is limited to the seven onboard buttons. Touchscreens and keyboards would be the next step.
+-   Images have to be converted to RGB565 before being copied to the SD card. LVGL can decode PNGs itself, but that needs a registered file system and an image cache, so I kept the simpler approach.
 
 ---
 
 ## Technologies / Tools Used
 
--   **Programming Environment**: ULX3S, F32C, LVGL
--   **Programming Tools**: make
--   **Programming Languages**: C
+-   **Hardware**: ULX3S (Lattice ECP5 FPGA), F32C soft-core CPU (MIPS)
+-   **Software**: C, LVGL 9.3.0, FatFs, make
+-   **Tooling**: Python (image conversion), Lattice Diamond, ujprog
 
 ---
 
-## Installation / Running
+<details>
+<summary><strong>Installation guide</strong></summary>
 
 1. Clone F32C
 
@@ -200,11 +178,12 @@ lv_obj_t *lv_f32c_load_image(lv_obj_t *screen, lv_image_dsc_t *image_dsc, const 
     ujprog -t -e <ime>.bin
     ```
 
+</details>
+
 ---
 
 Author: _Matej Jurišić_  
-Email: [mjurisic812@gmail.com](mailto:mjurisic812@gmail.com)
-
+Email: [mjurisic812@gmail.com](mailto:mjurisic812@gmail.com)  
 Date: 17/06/2025  
 License: MIT  
 Repository: [github.com/matej-jurisic/lvgl_f32c](https://github.com/matej-jurisic/lvgl_f32c)

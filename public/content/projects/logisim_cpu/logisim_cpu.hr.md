@@ -1,4 +1,4 @@
-# logisim_cpu
+# 8-bitni procesor u Logisimu
 
 **Dizajn 8-bitnog procesora u programu Logisim**
 

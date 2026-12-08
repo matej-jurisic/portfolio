@@ -1,4 +1,4 @@
-# logisim_cpu
+# 8-bit CPU in Logisim
 
 **8-bit CPU design in Logisim**
 

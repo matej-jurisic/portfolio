@@ -14,39 +14,36 @@
 
 Operum je osobna i kolaborativna aplikacija za praćenje podataka. Umjesto rada s proračunskim tablicama, definirate točno koje podatke želite pratiti, kako ih pregledavati i kako ih vizualizirati, sve na jednom mjestu.
 
+![Operum nadzorna ploča](/content/projects/operum/dashboard.png)
+
+*Nadzorna ploča koja spaja trackere za zdravlje i posao: kartice s vrijednostima, linijski i stupčasti grafovi, scatter graf i kalendar.*
+
 ---
 
 ## Značajke  
 
 -   **Prilagodljivi trackeri**:  
-    Tracker je kolekcija podataka koji su vam važni: popis za čitanje, dnevnik treninga, baza grešaka, bilo što. Definirajte strukturu dodavanjem do 25 polja (string, number, bool, date, datetime, timespan ili referenca na drugi tracker), svako s vlastitom oznakom, opisom i opcijama. Trackere je moguće kreirati korak po korak, klonirati iz predloška ili kopirati zajedno s poljima, konstantama i pogledima.
+    Tracker je bilo koja kolekcija podataka koji su vam važni: popis za čitanje, dnevnik treninga, baza grešaka. Sami definirate polja, a polja mogu biti izračunata iz formule poput `{End} - {Start}`, imati pametne zadane vrijednosti ili povezivati unose iz drugog trackera.
 
--   **Pametna polja**:  
-    Polja mogu biti **izračunata** iz formule poput `{End} - {Start}`, imati **zadane vrijednosti** (fiksne, relativne poput "početak mjeseca" ili vođene konstantama) te **uvjetnu vidljivost** u obrascu za unos. **Konstante** su imenovane vrijednosti za višekratnu upotrebu s do 6 uvjetnih varijanti po prioritetu. **Referentna polja** povezuju unose među trackerima, a skup polja moguće je izdvojiti u novi tracker radi normalizacije ponavljajućih podataka.
+-   **Nadzorne ploče i pogledi**:  
+    Spremljeni pogledi filtriraju i sortiraju podatke trackera, s dinamičkim datumima poput "danas" ili "kraj godine" pa ostaju aktualni. Nadzorne ploče su mreže grafova, tablica, filtera i gumba za brzi unos koje se slažu povlačenjem, sa zasebnim rasporedom za desktop i mobitel.
 
--   **Unosi**:  
-    Kreirajte, uredite, duplicirajte i brišite unose ili masovno obrišite i preračunajte odabrane. Dijalog za brzi unos bilježi unos u nekoliko tipki. Uvezite podatke iz CSV-a ili ih izvezite u bilo kojem trenutku, po želji filtrirane po pogledu.
-
--   **Pogledi (Views)**:  
-    Pogled je spremljena perspektiva nad podacima trackera, sastavljena od filter i sort upita za višekratnu upotrebu. Dinamički filteri datuma (`now`, `today`, `end of year` s pomacima) održavaju poglede aktualnima kroz vrijeme.
-
--   **Nadzorne ploče (Dashboards)**:  
-    Gradite nadzorne ploče iz mreže widgeta koje možete povlačiti: grafovi, tablice unosa, gumbi za brzi unos, filteri, bilješke te spremnici i kartice koji grupiraju druge widgete. Desktop i mobilni raspored spremaju se zasebno, a filter widgeti sužavaju sve widgete koji ih prate.
-
--   **Analitika i Explore**:  
-    Grafovi se računaju pri upitu iz jednog ili više trackera: jedna vrijednost, napredak prema cilju, linijski, stupčasti, scatter, donut i kalendar. Explore je prostor za jednokratne izračune čija se cijela konfiguracija nalazi u URL-u, a svaki rezultat moguće je ubaciti na nadzornu ploču.
+-   **Analitika**:  
+    Linijski, stupčasti, scatter, donut, kalendarski grafovi i grafovi napretka prema cilju računaju se na zahtjev, iz jednog ili više trackera. Explore je prostor za jednokratne izračune, a svaki rezultat može se dodati na nadzornu ploču.
 
 -   **Integracije**:  
-    Uvezite podatke iz intervals.icu (periodično dohvaćanje) i Firefly III (webhook) i preslikajte ih na polja trackera. Uvoz radi upsert po stabilnom ID-u pa ponovna sinkronizacija nikad ne stvara duplikate, a vjerodajnice su šifrirane u mirovanju.
+    Podaci se automatski uvoze iz intervals.icu i Firefly III. Ponovna sinkronizacija nikad ne stvara duplikate, a pristupni podaci su šifrirani.
 
--   **Obavijesti**:  
-    Pravila upozorenja po trackeru, zakazana ili aktivirana kad uvjet počne vrijediti, dostavljaju se kao push obavijesti preglednika i u inboxu unutar aplikacije, s prilagodljivim predlošcima poruka.
+-   **Dijeljenje i obavijesti**:  
+    Trackeri se mogu dijeliti s odvojenim dozvolama za uređivanje podataka i uređivanje strukture. Pravila upozorenja šalju push obavijesti kad uvjet počne vrijediti.
 
--   **Suradnja**:  
-    Dijelite trackere po korisničkom imenu s odvojenim dozvolama za uređivanje podataka i uređivanje sheme.
+![Unosi trackera](/content/projects/operum/tracker.png)
 
--   **Korisnici i administracija**:  
-    Registracija e-mailom i lozinkom s potvrdom ili prijava putem Googlea, uz zaključavanje računa nakon neuspjelih pokušaja. Administratori upravljaju korisnicima i trackerima te objavljuju javne predloške. Paleta naredbi `Ctrl`+`K` vodi bilo kamo u aplikaciji.
+*Unosi trackera, s karticama za polja, poglede, konstante i korisnike s kojima je dijeljen.*
+
+![Explore](/content/projects/operum/explore.png)
+
+*Explore: jednokratna korelacija između dva trackera, spremna za dodavanje na nadzornu ploču.*
 
 ---
 

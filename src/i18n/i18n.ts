@@ -23,6 +23,7 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
             "Final project: Adapting the LVGL Graphics Library for the ULX3S FPGA Development Board",
         ferMStart: "Started master's degree at FER",
         compSci: "Computer science",
+        saveAsPdf: "save as pdf",
     },
     hr: {
         headerText: "Matej Jurišić",
@@ -47,5 +48,6 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
             "Završni rad: Prilagodba grafičke biblioteke LVGL za FPGA razvojnu pločicu ULX3S",
         ferMStart: "Početak diplomskog studija na FER-u",
         compSci: "Računarska znanost",
+        saveAsPdf: "spremi kao pdf",
     },
 };
