@@ -1,0 +1,14 @@
+.ambient {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: min(100vh, 960px);
+    pointer-events: none;
+    mask-image: linear-gradient(#000 45%, transparent);
+}
+
+:global(.light-theme) .ambient {
+    opacity: 0.75;
+}

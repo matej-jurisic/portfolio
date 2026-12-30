@@ -1,0 +1,170 @@
+.board {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 420px;
+    max-height: 340px;
+}
+
+.cable {
+    stroke: var(--border-strong);
+    stroke-width: 3;
+}
+
+.frame {
+    fill: var(--surface-raised);
+    stroke: var(--border-strong);
+    stroke-width: 1.5;
+}
+
+.label {
+    fill: var(--muted);
+    font-size: 15px;
+}
+
+.widget {
+    fill: color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+.track,
+.spinner {
+    stroke-width: 8;
+}
+
+.track,
+.sliderTrack {
+    stroke: color-mix(in srgb, var(--text) 13%, transparent);
+}
+
+.spinner {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spin 1.4s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
+}
+
+.bar,
+.button,
+.chip {
+    fill: var(--accent);
+}
+
+.bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: bar 1.8s ease-in-out infinite alternate;
+}
+
+.sliderTrack,
+.sliderFill {
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+.sliderFill {
+    stroke: var(--accent);
+    stroke-dasharray: 65 200;
+    animation: fill 6s ease-in-out infinite;
+}
+
+.sliderKnob {
+    fill: var(--accent);
+    stroke: var(--surface-raised);
+    stroke-width: 2;
+    transform: translateX(87px);
+    animation: slide 6s ease-in-out infinite;
+}
+
+.buttonLabel {
+    fill: #fff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.toggle {
+    fill: var(--accent);
+    animation: toggle 6s infinite;
+}
+
+.toggleKnob {
+    fill: #fff;
+    transform: translateX(22px);
+    animation: knob 6s infinite;
+}
+
+.pins {
+    fill: var(--border-strong);
+}
+
+.led {
+    fill: #3fbf6f;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@keyframes bar {
+    from {
+        transform: scaleY(0.45);
+    }
+}
+
+@keyframes fill {
+    0%,
+    100% {
+        stroke-dasharray: 25 200;
+    }
+    45%,
+    60% {
+        stroke-dasharray: 80 200;
+    }
+}
+
+@keyframes slide {
+    0%,
+    100% {
+        transform: translateX(33.5px);
+    }
+    45%,
+    60% {
+        transform: translateX(107px);
+    }
+}
+
+@keyframes toggle {
+    0%,
+    48% {
+        fill: var(--border-strong);
+    }
+    52%,
+    96% {
+        fill: var(--accent);
+    }
+    100% {
+        fill: var(--border-strong);
+    }
+}
+
+@keyframes knob {
+    0%,
+    48% {
+        transform: none;
+    }
+    52%,
+    96% {
+        transform: translateX(22px);
+    }
+    100% {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .board * {
+        animation: none;
+    }
+}

@@ -1,0 +1,243 @@
+.system {
+    --gap: 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px;
+    gap: var(--gap);
+    width: 100%;
+    max-width: 760px;
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.maestro {
+    display: grid;
+    grid-template-columns: 178px minmax(0, 1fr);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    background: var(--surface-raised);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 12px;
+    border-right: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 40%, transparent);
+}
+
+.sidebar strong {
+    padding: 0 8px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.label {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.sidebar .label {
+    margin-top: 16px;
+    padding: 0 8px;
+}
+
+.sidebar ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 6px 0 0;
+    padding: 0;
+}
+
+.sidebar li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 8px;
+    border-radius: 8px;
+}
+
+.sidebar li:first-child {
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.online {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.volume {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.player {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 22px;
+}
+
+.player .wave {
+    height: 76px;
+}
+
+.progress {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--accent) 42%,
+        var(--border-strong) 42%
+    );
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    color: var(--muted);
+}
+
+.pause {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #07130b;
+}
+
+.amps {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.amp {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: var(--surface-raised);
+}
+
+/* The stream from Maestro */
+.amp::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 1px);
+    width: var(--gap);
+    height: 2px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--accent) 0 6px,
+        transparent 6px 12px
+    );
+    background-size: 12px 2px;
+    animation: stream 0.6s linear infinite;
+}
+
+.amp .wave {
+    height: 22px;
+}
+
+.wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.wave i {
+    flex: 1;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--accent);
+    animation: play 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes stream {
+    to {
+        background-position: 12px 0;
+    }
+}
+
+@keyframes play {
+    from {
+        transform: scaleY(0.12);
+    }
+    to {
+        transform: scaleY(0.95);
+    }
+}
+
+@container (max-width: 560px) {
+    .system,
+    .maestro {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .amps {
+        display: none;
+    }
+
+    .sidebar {
+        padding: 12px 8px 8px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar .label {
+        display: none;
+    }
+
+    .sidebar ul {
+        gap: 0;
+    }
+
+    .sidebar li {
+        padding-block: 5px;
+    }
+
+    .player {
+        gap: 10px;
+        padding: 10px 16px 12px;
+    }
+
+    .player .wave {
+        height: 38px;
+    }
+
+    .player .wave i:nth-child(n + 25) {
+        display: none;
+    }
+
+    .pause {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wave i,
+    .amp::before {
+        animation-play-state: paused;
+    }
+}

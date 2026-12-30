@@ -1,102 +1,35 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import { GiHamburgerMenu } from "react-icons/gi";
 import { NavLink } from "react-router-dom";
 import { useLanguage } from "../../context/ApplicationContext";
-import Button from "../../ui/ui_button/Button";
+import { posts } from "../../data/posts";
 import styles from "./Navigation.module.css";
 
-function useOutsideAlert(
-    ref: RefObject<HTMLElement | null>,
-    onOutsideClick: () => void
-) {
-    useEffect(() => {
-        function handleClickOutside(event: MouseEvent) {
-            if (ref.current && !ref.current.contains(event.target as Node)) {
-                onOutsideClick();
-            }
-        }
-
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-        };
-    }, [ref, onOutsideClick]);
-}
+const pages = [
+    { name: "projectsTitle", link: "/projects" },
+    { name: "experienceTitle", link: "/experience" },
+    // The blog link shows up once there is something to read.
+    ...(posts.length > 0 ? [{ name: "postsTitle", link: "/blog" }] : []),
+];
 
 export default function Navigation() {
     const { t } = useLanguage();
-    const [linkListVisible, setLinkListVisible] = useState(false);
-    const navRef = useRef<HTMLDivElement>(null);
-
-    const closeMenu = useCallback(() => setLinkListVisible(false), []);
-    useOutsideAlert(navRef, closeMenu);
-
-    const pages = [
-        {
-            name: t("aboutMe"),
-            link: "/",
-        },
-        {
-            name: t("experience"),
-            link: "/experience",
-        },
-        {
-            name: t("projects"),
-            link: "/projects",
-        },
-        {
-            name: t("posts"),
-            link: "/blog",
-        },
-    ];
 
     return (
-        <div className={styles.navigation} ref={navRef}>
-            <div className={styles.navigationHamburger}>
-                <Button
-                    variant="secondary"
-                    onClick={() => setLinkListVisible((prev) => !prev)}
+        <nav className={styles.navigation}>
+            {pages.map((p) => (
+                <NavLink
+                    key={p.link}
+                    to={p.link}
+                    viewTransition
+                    className={styles.navigationLink}
                 >
-                    <GiHamburgerMenu />
-                </Button>
-            </div>
-            {linkListVisible && (
-                <div className={styles.navigationLinkListMobile}>
-                    {pages.map((p) => (
-                        <span key={p.name} className={styles.navigationLink}>
-                            <NavLink
-                                key={p.link}
-                                onClick={() => setLinkListVisible(false)}
-                                to={p.link}
-                                className={({ isActive }) =>
-                                    isActive
-                                        ? `${styles.navigationLink} ${styles.activeLink}`
-                                        : styles.navigationLink
-                                }
-                            >
-                                {p.name}
-                            </NavLink>
-                        </span>
-                    ))}
-                </div>
-            )}
-            <div className={styles.navigationLinkList}>
-                {pages.map((p) => (
-                    <span key={p.name} className={styles.navigationLink}>
-                        <NavLink
-                            key={p.link}
-                            to={p.link}
-                            className={({ isActive }) =>
-                                isActive
-                                    ? `${styles.navigationLink} ${styles.activeLink}`
-                                    : styles.navigationLink
-                            }
-                        >
-                            {p.name}
-                        </NavLink>
-                    </span>
-                ))}
-            </div>
-        </div>
+                    {({ isActive }) => (
+                        <>
+                            {isActive && <span className={styles.active} />}
+                            {t(p.name)}
+                        </>
+                    )}
+                </NavLink>
+            ))}
+        </nav>
     );
 }

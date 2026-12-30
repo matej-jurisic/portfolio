@@ -1,21 +1,22 @@
 import PostListItem from "../components/c_postListItem/PostListItem";
-import type { PostInfo } from "../types/PostInfo";
-import Stack from "../ui/ui_stack/Stack";
-
-const posts: PostInfo[] = [
-    // {
-    //     name: "fibonacciCaching",
-    //     date: new Date("2025-06-26T15:30:00"),
-    //     pathName: "fibonacci_caching",
-    // },
-];
+import { useLanguage } from "../context/ApplicationContext";
+import { posts } from "../data/posts";
+import styles from "./Lists.module.css";
 
 export default function PostList() {
+    const { t } = useLanguage();
+
     return (
-        <Stack height="100%" justifyContent="center">
-            {posts.map((p) => (
-                <PostListItem postInfo={p} />
-            ))}
-        </Stack>
+        <>
+            <h1>{t("postsTitle")}</h1>
+            {posts.length === 0 && <p>{t("noPosts")}</p>}
+            <ul className={styles.list}>
+                {posts.map((p) => (
+                    <li key={p.pathName}>
+                        <PostListItem postInfo={p} />
+                    </li>
+                ))}
+            </ul>
+        </>
     );
 }

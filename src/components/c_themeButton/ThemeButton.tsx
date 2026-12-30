@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { FaMoon, FaSun } from "react-icons/fa";
-import Button, { type ButtonVariant } from "../../ui/ui_button/Button";
+import { useLanguage } from "../../context/ApplicationContext";
 
 const themeStorageKey = "theme";
 
@@ -14,13 +15,10 @@ const HighlightThemes = {
     DARK: "atom-one-dark",
 } as const;
 
-interface ThemeButtonProps {
-    buttonVariant?: ButtonVariant;
-}
-
-export default function ThemeButton(props: ThemeButtonProps) {
+export default function ThemeButton() {
+    const { t } = useLanguage();
     const [theme, setTheme] = useState(
-        localStorage.getItem(themeStorageKey) || Theme.LIGHT
+        localStorage.getItem(themeStorageKey) || Theme.DARK
     );
 
     const loadHighlightTheme = async (themeName: string) => {
@@ -39,8 +37,13 @@ export default function ThemeButton(props: ThemeButtonProps) {
     const toggleTheme = () => {
         const newTheme = theme === Theme.LIGHT ? Theme.DARK : Theme.LIGHT;
         localStorage.setItem(themeStorageKey, newTheme);
-        document.documentElement.className = newTheme;
-        setTheme(newTheme);
+
+        const apply = () => {
+            document.documentElement.className = newTheme;
+            flushSync(() => setTheme(newTheme));
+        };
+        if (document.startViewTransition) document.startViewTransition(apply);
+        else apply();
     };
 
     useEffect(() => {
@@ -52,16 +55,12 @@ export default function ThemeButton(props: ThemeButtonProps) {
     }, [theme]);
 
     return (
-        <Button
+        <button
+            type="button"
             onClick={toggleTheme}
-            shape="square"
-            variant={props.buttonVariant ?? "secondary"}
+            aria-label={t(theme === Theme.LIGHT ? "darkMode" : "lightMode")}
         >
-            {theme === Theme.LIGHT ? (
-                <FaMoon style={{ color: "var(--text-950)" }} />
-            ) : (
-                <FaSun style={{ color: "var(--text-950)" }} />
-            )}
-        </Button>
+            {theme === Theme.LIGHT ? <FaMoon /> : <FaSun />}
+        </button>
     );
 }

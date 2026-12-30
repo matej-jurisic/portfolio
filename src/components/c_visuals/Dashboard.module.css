@@ -1,0 +1,309 @@
+.operum {
+    /* One color per measure: distance is the accent, pace is teal */
+    --pace: #22a89a;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr 0.6fr;
+    grid-template-rows: 1.1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    max-width: 780px;
+    height: 100%;
+    max-height: 320px;
+    font-size: 14px;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface-raised);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.header span,
+.goalLabel,
+.sample {
+    color: var(--muted);
+}
+
+.header strong {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Tracker */
+.tracker {
+    grid-row: 1 / 3;
+}
+
+.header .add {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    animation: press 0.5s var(--ease);
+}
+
+.row {
+    display: grid;
+    flex-shrink: 0;
+    grid-template-columns: 1.25fr 0.8fr 0.9fr 1fr;
+    align-items: center;
+    height: 31px;
+    padding: 0 8px;
+    border-radius: 8px;
+}
+
+.row > :not(:first-child) {
+    text-align: right;
+}
+
+.columns {
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+.rows {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.rows .row {
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+}
+
+.rows .row:first-child {
+    border-color: transparent;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+    animation: log 0.6s var(--ease);
+}
+
+.rows .formula {
+    color: var(--pace);
+    font-weight: 500;
+}
+
+.rows .row:first-child .formula {
+    animation: calculate 0.5s 0.45s both;
+}
+
+.sample {
+    padding: 6px 8px 0;
+    font-size: 13px;
+}
+
+/* Distance */
+.distance {
+    grid-column: 2 / 4;
+}
+
+.bars {
+    flex: 1;
+    display: flex;
+    gap: 6px;
+    min-height: 0;
+    margin-top: 10px;
+}
+
+.bars i {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+.bars b {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    background: color-mix(in srgb, var(--accent) 62%, var(--surface-raised));
+    transition: height 0.8s 0.3s var(--ease), background-color 0.6s;
+}
+
+.bars b[data-new] {
+    background: var(--accent);
+}
+
+/* Pace */
+.line {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin-top: 6px;
+}
+
+.line svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.line path {
+    fill: none;
+    stroke: var(--pace);
+    stroke-width: 2;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    animation: appear 0.5s 0.4s both;
+}
+
+.line i {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    margin: -5px;
+    border-radius: 50%;
+    background: var(--pace);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--pace) 28%, transparent);
+    transition: left 0.7s 0.2s var(--ease), top 0.7s 0.2s var(--ease);
+}
+
+/* Goal */
+.goal {
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.4s, background-color 0.4s;
+}
+
+.goal[data-reached] {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 16%, var(--surface-raised));
+}
+
+.goalLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.goal[data-reached] .goalLabel {
+    color: var(--text);
+}
+
+.goalLabel svg {
+    transform-origin: top;
+    animation: ring 0.7s ease-in-out 2;
+}
+
+.goal > svg {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+}
+
+.goal circle {
+    fill: none;
+    stroke: color-mix(in srgb, var(--text) 12%, transparent);
+    stroke-width: 9;
+}
+
+.goal circle.ring {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.9s 0.3s var(--ease);
+}
+
+.goal text {
+    fill: var(--text);
+    font-size: 22px;
+    font-weight: 500;
+}
+
+@keyframes press {
+    40% {
+        transform: scale(0.8);
+    }
+}
+
+@keyframes log {
+    from {
+        height: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes calculate {
+    from {
+        opacity: 0;
+        transform: translateX(8px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes ring {
+    25% {
+        transform: rotate(18deg);
+    }
+    75% {
+        transform: rotate(-18deg);
+    }
+}
+
+@container (max-width: 480px) {
+    .operum {
+        grid-template-columns: 1.3fr 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .tracker {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        padding: 10px 10px 8px;
+    }
+
+    .row {
+        height: 27px;
+    }
+
+    .rows .row:nth-child(n + 4) {
+        display: none;
+    }
+
+    .distance {
+        grid-column: 1;
+    }
+
+    .distance .header span,
+    .pace {
+        display: none;
+    }
+
+    .bars {
+        gap: 3px;
+    }
+
+    .goal {
+        padding: 10px 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .operum * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

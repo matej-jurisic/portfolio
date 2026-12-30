@@ -3,10 +3,10 @@
     display: flex;
     align-items: center;
     gap: 15px;
-    color: var(--text-950);
+    color: var(--text);
 }
 
 .postItemDate {
-    color: var(--text-500);
+    color: var(--muted);
     font-size: 15px;
 }

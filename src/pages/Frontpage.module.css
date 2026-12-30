@@ -1,0 +1,93 @@
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: clamp(88px, 12vw, 152px);
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7.6vw, 92px);
+    line-height: 1;
+    letter-spacing: -0.05em;
+}
+
+.intro {
+    margin: 28px 0 0;
+    max-width: 30em;
+    font-size: clamp(19px, 2vw, 23px);
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+}
+
+.about {
+    margin: 14px 0 0;
+    max-width: 58ch;
+    color: var(--muted);
+    text-wrap: pretty;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 36px;
+}
+
+.section + .section {
+    margin-top: clamp(64px, 8vw, 96px);
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.sectionHeader a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.sectionHeader a:hover {
+    color: var(--text);
+}
+
+.sectionHeader svg {
+    transition: transform 0.3s var(--ease);
+}
+
+.sectionHeader a:hover svg {
+    transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero > * {
+        animation: arrive 0.9s var(--ease) both;
+    }
+
+    .hero > :nth-child(2) {
+        animation-delay: 0.08s;
+    }
+
+    .hero > :nth-child(3) {
+        animation-delay: 0.14s;
+    }
+
+    .hero > :nth-child(4) {
+        animation-delay: 0.2s;
+    }
+}
+
+@keyframes arrive {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(18px);
+    }
+}

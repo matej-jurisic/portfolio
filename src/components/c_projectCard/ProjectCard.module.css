@@ -1,0 +1,150 @@
+.grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+}
+
+.card {
+    position: relative;
+    grid-column: span var(--span);
+    height: 460px;
+    border-radius: 24px;
+    background: var(--surface);
+    overflow: hidden;
+    transition: box-shadow 0.4s;
+}
+
+/* The project's color, lit from below */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        90% 70% at 60% 100%,
+        var(--accent),
+        transparent
+    );
+    opacity: calc(var(--glow) * 0.6);
+    transition: opacity 0.4s;
+}
+
+.card:hover::before {
+    opacity: calc(var(--glow) * 1.5);
+}
+
+/* Border with a highlight that follows the pointer */
+.card::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(
+            320px circle at var(--x, 50%) var(--y, 0),
+            color-mix(in srgb, var(--accent) 80%, var(--text)),
+            transparent
+        ),
+        var(--border);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+}
+
+.card:not(:hover)::after {
+    background: var(--border);
+}
+
+.card a.link {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: inherit;
+    text-decoration: none;
+}
+
+.link:focus-visible {
+    outline-offset: -4px;
+}
+
+.text {
+    position: relative;
+    z-index: 2;
+    padding: 26px 64px 0 28px;
+}
+
+.text h3 {
+    font-size: 22px;
+}
+
+.text p {
+    margin: 6px 0 0;
+    max-width: 46ch;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+
+.text p.tech {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.arrow {
+    position: absolute;
+    z-index: 2;
+    top: 28px;
+    right: 26px;
+    font-size: 22px;
+    color: var(--muted);
+    transition: transform 0.4s var(--ease), color 0.4s;
+}
+
+.card:hover .arrow {
+    transform: translate(3px, -3px);
+    color: var(--text);
+}
+
+.visual {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    padding: 24px 28px 28px;
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .card {
+            animation: rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 45%;
+        }
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0.3;
+        transform: translateY(56px) scale(0.97);
+    }
+}
+
+@media (max-width: 900px) {
+    .card {
+        grid-column: 1 / -1;
+        height: auto;
+    }
+
+    .card a.link {
+        position: relative;
+    }
+
+    .visual {
+        flex: none;
+        height: 330px;
+    }
+}

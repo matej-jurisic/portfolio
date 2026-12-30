@@ -1,40 +1,15 @@
-import ProjectListItem from "../components/c_projectListItem/ProjectListItem";
-import type { ProjectInfo } from "../types/ProjectInfo";
-import Stack from "../ui/ui_stack/Stack";
-
-const projects: ProjectInfo[] = [
-    {
-        name: "amplify",
-        pathName: "amplify",
-    },
-    {
-        name: "lvgl_f32c",
-        pathName: "lvgl_f32c",
-    },
-    {
-        name: "logisim_cpu",
-        pathName: "logisim_cpu",
-    },
-    {
-        name: "operum",
-        pathName: "operum"
-    },
-    {
-        name: "sdn_ztn_imunes",
-        pathName: "sdn_ztn_imunes"
-    },
-    {
-        name: "loom",
-        pathName: "loom"
-    }
-];
+import ProjectGrid from "../components/c_projectCard/ProjectGrid";
+import { useLanguage } from "../context/ApplicationContext";
+import { projects } from "../data/projects";
+import styles from "./Lists.module.css";
 
 export default function ProjectList() {
+    const { t } = useLanguage();
+
     return (
-        <Stack height="100%" justifyContent="center">
-            {projects.map((p) => (
-                <ProjectListItem projectInfo={p} />
-            ))}
-        </Stack>
+        <>
+            <h1 className={styles.header}>{t("projectsTitle")}</h1>
+            <ProjectGrid projects={projects} />
+        </>
     );
 }

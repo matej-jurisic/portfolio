@@ -1,0 +1,12 @@
+.visual {
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.visual > * {
+    margin: auto;
+}

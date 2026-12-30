@@ -1,37 +1,44 @@
+import { Link } from "react-router-dom";
 import { useLanguage } from "../../context/ApplicationContext";
 import type { TimelineEvent } from "../../types/TimelineEvent";
 import styles from "./Timeline.module.css";
 
 interface TimelineProps {
+    title: string;
     events: TimelineEvent[];
 }
 
-export default function Timeline({ events }: TimelineProps) {
+export default function Timeline({ title, events }: TimelineProps) {
     const { t } = useLanguage();
-    const sorted = events.sort((a, b) => b.date.getTime() - a.date.getTime());
+
+    const period = ({ from, to }: TimelineEvent) =>
+        from ? `${from} – ${to ?? t("present")}` : to;
 
     return (
-        <div className={styles.list}>
-            {sorted.map((event, i) => (
-                <div key={i} className={styles.item}>
-                    <div className={styles.row}>
-                        <span className={styles.year}>
-                            {event.date.getFullYear()}
-                        </span>
-                        <span>{t(event.name)}</span>
-                    </div>
-                    <div className={styles.detail}>
-                        <p>{t(event.description)}</p>
-                        {event.notes && (
-                            <ul>
-                                {event.notes.map((note, j) => (
-                                    <li key={j}>{t(note)}</li>
-                                ))}
-                            </ul>
-                        )}
-                    </div>
-                </div>
-            ))}
-        </div>
+        <section className={styles.section}>
+            <h2>{title}</h2>
+            <ul className={styles.list}>
+                {events.map((event) => (
+                    <li key={event.name} className={styles.item}>
+                        <span className={styles.period}>{period(event)}</span>
+                        <div>
+                            <h3 className={styles.name}>{t(event.name)}</h3>
+                            <p className={styles.place}>{t(event.place)}</p>
+                            {event.note && (
+                                <p className={styles.note}>
+                                    {event.link ? (
+                                        <Link to={event.link} viewTransition>
+                                            {t(event.note)}
+                                        </Link>
+                                    ) : (
+                                        t(event.note)
+                                    )}
+                                </p>
+                            )}
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        </section>
     );
 }

@@ -28,6 +28,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 
     useEffect(() => {
         localStorage.setItem(languageStorageKey, language);
+        document.documentElement.lang = language;
     }, [language]);
 
     const t = (key: string): string => {
