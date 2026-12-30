@@ -3,6 +3,7 @@ import Amplifiers from "./Amplifiers";
 import Board from "./Board";
 import Dashboard from "./Dashboard";
 import Network from "./Network";
+import Newspaper from "./Newspaper";
 import Planner from "./Planner";
 import Processor from "./Processor";
 import styles from "./Visuals.module.css";
@@ -12,6 +13,7 @@ const visuals = {
     board: Board,
     dashboard: Dashboard,
     network: Network,
+    newspaper: Newspaper,
     planner: Planner,
     processor: Processor,
 };

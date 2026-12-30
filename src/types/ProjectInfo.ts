@@ -12,6 +12,7 @@ export interface ProjectInfo {
         | "board"
         | "dashboard"
         | "network"
+        | "newspaper"
         | "planner"
         | "processor";
     /** Columns taken in the six-column grid */

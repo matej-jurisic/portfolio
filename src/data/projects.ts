@@ -47,13 +47,23 @@ export const projects: ProjectInfo[] = [
         selected: true,
     },
     {
+        pathName: "deaddrop",
+        name: "deaddropName",
+        description: "deaddropDesc",
+        context: "deaddropContext",
+        tech: ["Python", "FastAPI", "JavaScript", "Claude"],
+        color: "#c9402f",
+        span: 2,
+        visual: "newspaper",
+    },
+    {
         pathName: "sdn_ztn_imunes",
         name: "sdnName",
         description: "sdnDesc",
         context: "sdnContext",
         tech: ["Ryu", "Open vSwitch", "FreeRADIUS", "ASP.NET Core"],
         color: "#d99a3d",
-        span: 3,
+        span: 2,
         visual: "network",
     },
     {
@@ -63,7 +73,7 @@ export const projects: ProjectInfo[] = [
         context: "logisimContext",
         tech: ["Logisim"],
         color: "#8fa3ff",
-        span: 3,
+        span: 2,
         visual: "processor",
     },
 ];
