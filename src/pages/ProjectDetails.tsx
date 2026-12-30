@@ -46,7 +46,10 @@ function Project({ project }: { project: ProjectInfo }) {
     }, [color]);
 
     return (
-        <article style={{ "--accent": color } as CSSProperties}>
+        <article
+            className={styles.page}
+            style={{ "--accent": color } as CSSProperties}
+        >
             <header className={styles.header}>
                 <div>
                     <h1>{title}</h1>

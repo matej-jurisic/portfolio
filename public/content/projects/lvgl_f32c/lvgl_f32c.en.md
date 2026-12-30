@@ -10,7 +10,7 @@
 
 [LVGL](https://lvgl.io/) is an open source C library for building graphical interfaces on microcontrollers. [ULX3S](https://radiona.org/ulx3s/) is an open source FPGA board developed by Radiona.org together with FER, and [F32C](https://github.com/f32c/f32c) is a 32-bit soft-core CPU that runs C code on it. LVGL didn't run on this setup, so the goal of the thesis was to write the hardware drivers it needs and hide them behind a simple API.
 
-The result is `lvgl_f32c.h`. Getting an LVGL interface on screen takes three calls:
+The result is `lvgl_f32c.h`. Getting an LVGL interface on screen takes only a few lines:
 
 ```c
 lv_f32c_init();
@@ -24,7 +24,7 @@ while (1) {
 }
 ```
 
-![LVGL running on the ULX3S with the performance monitor on screen](/content/projects/lvgl_f32c/demo.jpg)
+<p class="shot"><img src="/content/projects/lvgl_f32c/demo.jpg" alt="LVGL running on the ULX3S with the performance monitor on screen"></p>
 
 *An LVGL demo running on the ULX3S over HDMI, with the built-in performance monitor showing FPS and memory usage.*
 
@@ -36,7 +36,7 @@ while (1) {
     LVGL draws directly into the SDRAM framebuffer that the board's video controller reads from. When a frame is finished, the driver only has to point the video controller's DMA at it, so no pixels are ever copied.
 
 -   **Flicker-free with three buffers**:
-    Drawing into the buffer that is currently on screen causes flicker. LVGL alternates between the two F32C framebuffers, plus a third LVGL buffer, so it never draws into the frame being displayed.
+    Drawing into the buffer that is currently on screen causes flicker. LVGL rotates between three buffers, two from F32C and one of its own, so it never draws into the frame being displayed.
 
 -   **A 1 ms timer interrupt**:
     LVGL needs to know how much time has passed. Instead of a busy-wait loop, the CPU's COUNT and COMPARE registers fire an interrupt every millisecond, and the CPU sleeps between interrupts.
@@ -49,7 +49,7 @@ while (1) {
 
 I also fixed compiler warnings that appear in two LVGL examples when logging is disabled.
 
-<img src="/content/projects/lvgl_f32c/architecture.png" alt="Architecture of an LVGL application on the ULX3S" style="max-width: 520px">
+<p class="shot"><img src="/content/projects/lvgl_f32c/architecture.png" alt="Architecture of an LVGL application on the ULX3S" style="max-width: 520px"></p>
 
 *How LVGL_F32C connects LVGL to the hardware: the timer interrupt feeds LVGL's clock, and finished frames go to the screen through the video controller's DMA (diagram labels are in Croatian).*
 
@@ -175,7 +175,7 @@ The final result was an average of **28 FPS at 720p**, with the CPU at 98% load.
 9. Flash the generated .bin file to the board
 
     ```bash
-    ujprog -t -e <ime>.bin
+    ujprog -t -e <name>.bin
     ```
 
 </details>

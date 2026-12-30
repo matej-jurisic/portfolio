@@ -165,6 +165,33 @@ h2 {
     width: 100%;
 }
 
+/* Cropped screenshots framed like the project visual */
+.markdown-content > .shot {
+    margin: 32px 0;
+    padding: clamp(12px, 4vw, 44px);
+    border-radius: 24px;
+    background: radial-gradient(
+            80% 80% at 60% 100%,
+            color-mix(in srgb, var(--accent, transparent) 24%, transparent),
+            transparent
+        ),
+        var(--surface);
+    box-shadow: 0 0 0 1px var(--border);
+}
+
+.markdown-content > .shot > img {
+    margin-inline: auto;
+    box-shadow: var(--shadow);
+}
+
+.markdown-content > .shot:has(+ p > em:only-child) {
+    margin-bottom: 16px;
+}
+
+.markdown-content > .shot + p:has(> em:only-child) {
+    margin-bottom: 36px;
+}
+
 /* Screenshot captions: an italic paragraph right after an image */
 .markdown-content p:has(> img) + p > em:only-child {
     display: block;

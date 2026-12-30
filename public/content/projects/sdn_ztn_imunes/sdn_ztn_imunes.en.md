@@ -21,7 +21,7 @@ This was a group project at FER, built with Danijel Živković, Ivona Tomašić,
 
 In a traditional network, a device that's inside is trusted. In a **Zero Trust** network nothing is trusted by default: every connection between a user and a resource has to be explicitly allowed. We built this on top of **SDN** (Software-Defined Networking), where switches don't decide where traffic goes. A central controller does, so it can apply access policies everywhere at once.
 
-![Network topology](/content/projects/sdn_ztn_imunes/topology.png)
+<p class="shot"><img src="/content/projects/sdn_ztn_imunes/topology.png" alt="Network topology"></p>
 
 *The emulated network: internal and external clients, three SDN switches, the controller, and the DHCP, RADIUS and Policy API servers.*
 
@@ -33,25 +33,25 @@ In a traditional network, a device that's inside is trusted. In a **Zero Trust**
 
 **2. Every new connection is checked.** Switches start out knowing nothing. The first packet of a new connection goes to the Ryu controller, which asks the Policy API whether this user may reach this resource. The controller then installs allow or block rules on every switch along the shortest path. If the Policy API can't be reached, the answer is always deny.
 
-![Two users with different access](/content/projects/sdn_ztn_imunes/sdn_access.png)
+<p class="shot"><img src="/content/projects/sdn_ztn_imunes/sdn_access.png" alt="Two users with different access"></p>
 
 *Two users on the same network: each one can reach only the server their policy allows, and pings to the other server get no reply.*
 
-![Flow rules on a switch](/content/projects/sdn_ztn_imunes/flow_rules.png)
+<p class="shot"><img src="/content/projects/sdn_ztn_imunes/flow_rules.png" alt="Flow rules on a switch"></p>
 
 *The rules the controller installed on one of the switches.*
 
 **3. Changing access live.** Policies are managed in the Policy Manager web interface. Here an administrator changes testuser's access to the Lab Server to deny:
 
-![Policy changed to deny in the Policy Manager](/content/projects/sdn_ztn_imunes/policy_manager_deny.png)
+<p class="shot"><img src="/content/projects/sdn_ztn_imunes/policy_manager_deny.png" alt="Policy changed to deny in the Policy Manager"></p>
 
 The Policy API immediately tells the controller, which rewrites the existing rules on the switches:
 
-![Controller receiving the policy update](/content/projects/sdn_ztn_imunes/policy_update.png)
+<p class="shot"><img src="/content/projects/sdn_ztn_imunes/policy_update.png" alt="Controller receiving the policy update"></p>
 
 testuser's connection to the Lab Server stops straight away, without reconnecting or restarting anything:
 
-![Ping failing after the policy change](/content/projects/sdn_ztn_imunes/ping_failed.png)
+<p class="shot"><img src="/content/projects/sdn_ztn_imunes/ping_failed.png" alt="Ping failing after the policy change"></p>
 
 ---
 

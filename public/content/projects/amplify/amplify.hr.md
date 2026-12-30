@@ -6,7 +6,7 @@
 
 ## Moje odgovornosti
 
--   **Product owner**: vođenje product backloga i zahtjeva, predlaganje konkretnih vrijednosti za nejasne zahtjeve i komunikacija s klijentom
+-   **Product owner**: vođenje product backloga i zahtjeva, pretvaranje nejasnih zahtjeva u konkretne i komunikacija s klijentom
 -   **Developer na Ampu**: rad na Rust aplikaciji pojačala koja radi na Raspberry Piju
 
 ---
@@ -17,11 +17,11 @@ Amplify je audio sustav za prostore s više dvorana i zvučnih pozornica. Sastoj
 
 Obje aplikacije izgrađene su na **Qt Bridgesu**, novom Qt projektu koji donosi Qt korisnička sučelja u jezike poput C#-a i Rusta. Amplify je za The Qt Company poslužio kao stvarni test bridgeva.
 
-![Maestro, zaslon za podešavanje](/content/projects/amplify/maestro.png)
+<p class="shot"><img src="/content/projects/amplify/maestro.png" alt="Maestro, zaslon za podešavanje"></p>
 
 *Maestro: spojena pojačala u bočnoj traci i zaslon za podešavanje jednog od njih, s kontrolama reprodukcije na dnu.*
 
-![Amp na zaslonu pojačala](/content/projects/amplify/amp.png)
+<p class="shot"><img src="/content/projects/amplify/amp.png" alt="Amp na zaslonu pojačala"></p>
 
 *Amp: zaslon s razinama na vlastitom zaslonu pojačala, uparen s Maestrom.*
 
@@ -42,7 +42,7 @@ Obje aplikacije izgrađene su na **Qt Bridgesu**, novom Qt projektu koji donosi 
 
 ## Od Dockera do vlastitog servera za streaming
 
-Maestro je u početku slao audio pojačalima pokretanjem službenog Snapcast servera u Dockeru. To je značilo da svaki korisnik treba Docker, a na Windowsu i macOS-u Docker radi unutar Linux VM-a čiji je sat kasnio, zbog čega je zvuk zastajkivao. Dorijan je napisao naš vlastiti Snapcast-kompatibilni server u C#-u, pa Maestro sada sam šalje audio pojačalima, bez ikakve dodatne instalacije.
+Maestro je u početku slao audio pojačalima pokretanjem službenog Snapcast servera u Dockeru. To je značilo da svaki korisnik treba Docker, a na Windowsu i macOS-u Docker radi unutar Linux VM-a čiji je sat kasnio, zbog čega je zvuk zastajkivao. Član tima Dorijan Jančić napisao je naš vlastiti Snapcast-kompatibilni server u C#-u, pa Maestro sada sam šalje audio pojačalima, bez ikakve dodatne instalacije.
 
 ---
 

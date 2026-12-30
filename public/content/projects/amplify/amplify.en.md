@@ -6,7 +6,7 @@
 
 ## My Responsibilities
 
--   **Product owner**: managing the product backlog and requirements, proposing concrete values for vague requirements, and handling communication with the client
+-   **Product owner**: managing the product backlog and requirements, turning vague requirements into specific ones, and handling communication with the client
 -   **Developer on Amp**: working on the Rust amplifier app running on the Raspberry Pi
 
 ---
@@ -17,11 +17,11 @@ Amplify is an audio system for venues with multiple rooms and speaker stages. It
 
 Both apps are built on **Qt Bridges**, a new Qt project that brings Qt user interfaces to languages like C# and Rust. Amplify served as a real-world test of the bridges for The Qt Company.
 
-![Maestro tuning screen](/content/projects/amplify/maestro.png)
+<p class="shot"><img src="/content/projects/amplify/maestro.png" alt="Maestro tuning screen"></p>
 
 *Maestro: the connected amps in the sidebar and the tuning screen for one of them, with playback controls at the bottom.*
 
-![Amp running on the amplifier's display](/content/projects/amplify/amp.png)
+<p class="shot"><img src="/content/projects/amplify/amp.png" alt="Amp running on the amplifier's display"></p>
 
 *Amp: the levels screen on the amplifier's own display, paired to Maestro.*
 
@@ -33,7 +33,7 @@ Both apps are built on **Qt Bridges**, a new Qt project that brings Qt user inte
     Log in with a Spotify account, search the catalogue and play music straight from Maestro.
 
 -   **Multiple synced amplifiers**:
-    Amps are added to Maestro by name and IP address. Music plays on all of them in sync, and play/pause, volume and each amp's online status are kept in sync with Maestro.
+    Amps are added to Maestro by name and IP address. Music plays on all of them in sync, and Maestro always shows the current playback state, volume and online status of each amp.
 
 -   **Runs on a Raspberry Pi**:
     Amp runs on a Raspberry Pi with a touch display mounted on the amplifier, so engineers can tune the sound right next to the speaker.
@@ -42,7 +42,7 @@ Both apps are built on **Qt Bridges**, a new Qt project that brings Qt user inte
 
 ## From Docker to Our Own Streaming Server
 
-Maestro originally streamed audio to the amps by running the official Snapcast server in Docker. That meant every user needed Docker, and on Windows and macOS Docker runs inside a Linux VM whose clock drifted, which made the audio stutter. Dorijan wrote our own Snapcast-compatible server in C#, so Maestro now streams to the amps by itself, with nothing extra to install.
+Maestro originally streamed audio to the amps by running the official Snapcast server in Docker. That meant every user needed Docker, and on Windows and macOS Docker runs inside a Linux VM whose clock drifted, which made the audio stutter. Our teammate Dorijan Jančić wrote our own Snapcast-compatible server in C#, so Maestro now streams to the amps by itself, with nothing extra to install.
 
 ---
 

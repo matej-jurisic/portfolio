@@ -1,3 +1,15 @@
+/* Project pages are wider than the shell */
+:global(#application):has(> .page) {
+    max-width: 1500px;
+}
+
+/* The intro stays in the shell; only what follows it is wider */
+.header,
+.visual {
+    max-width: calc(var(--shell) - 2 * var(--gutter));
+    margin-inline: auto;
+}
+
 .header {
     display: flex;
     flex-wrap: wrap;
@@ -39,7 +51,7 @@
 
 .columns {
     display: grid;
-    grid-template-columns: 220px minmax(0, 760px);
+    grid-template-columns: 220px minmax(0, 1fr);
     gap: 40px clamp(40px, 8vw, 112px);
     margin-top: 72px;
 }
@@ -103,6 +115,10 @@
 
 .body h2 {
     scroll-margin-top: 104px;
+}
+
+.body :global(.markdown-content) > * {
+    max-width: 100%;
 }
 
 .body :global(.markdown-content) > :first-child {

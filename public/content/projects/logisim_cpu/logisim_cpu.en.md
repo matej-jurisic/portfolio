@@ -15,7 +15,7 @@ This project contains the design of a simple processor using basic logic compone
 ## Features
 
 -   **Harvard architecture**: different instruction and data lengths
--   **8-bit instructions**: 19 memory, 48 arithmetic, 16 control
+-   **8-bit instructions**: memory, arithmetic and control
 -   **24-bit addressing**: 2^24 addresses of 32-bit RAM registers (64 MB memory)
 -   **32-bit data**: numbers up to 2^32 - 1
 -   **Processor registers**: R0, R1, R2, R3, and A
@@ -39,7 +39,7 @@ As part of the project, a cpu.circ file is available and needs to be opened in L
 
 The image shows a block diagram of the processor architecture. We can see the connectivity of program memory (ROM), data memory (RAM), program counter (PC), control unit, and the set of registers (R0-R3, ACC).
 
-![](https://i.imgur.com/eRM9FL7.png)
+<p class="shot"><img src="https://i.imgur.com/eRM9FL7.png" alt="Block diagram of the processor"></p>
 
 ---
 

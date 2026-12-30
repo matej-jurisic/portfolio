@@ -21,7 +21,7 @@ Ovo je bio grupni projekt na FER-u, izrađen s Danijelom Živkovićem, Ivonom To
 
 U klasičnoj mreži uređaj koji je unutra smatra se pouzdanim. U **Zero Trust** mreži ništa nije pouzdano unaprijed: svaka veza između korisnika i resursa mora biti izričito odobrena. Sustav smo izgradili na **SDN-u** (Software-Defined Networking), gdje switchevi ne odlučuju kamo ide promet, nego to radi središnji kontroler, pa može primijeniti politike pristupa svugdje odjednom.
 
-![Topologija mreže](/content/projects/sdn_ztn_imunes/topology.png)
+<p class="shot"><img src="/content/projects/sdn_ztn_imunes/topology.png" alt="Topologija mreže"></p>
 
 *Emulirana mreža: unutarnji i vanjski klijenti, tri SDN switcha, kontroler te DHCP, RADIUS i Policy API poslužitelji.*
 
@@ -33,25 +33,25 @@ U klasičnoj mreži uređaj koji je unutra smatra se pouzdanim. U **Zero Trust**
 
 **2. Svaka nova veza se provjerava.** Switchevi na početku ne znaju ništa. Prvi paket nove veze ide Ryu kontroleru, koji pita Policy API smije li taj korisnik pristupiti tom resursu. Kontroler zatim instalira pravila za propuštanje ili blokiranje na svaki switch duž najkraćeg puta. Ako Policy API nije dostupan, odgovor je uvijek zabrana.
 
-![Dva korisnika s različitim pristupom](/content/projects/sdn_ztn_imunes/sdn_access.png)
+<p class="shot"><img src="/content/projects/sdn_ztn_imunes/sdn_access.png" alt="Dva korisnika s različitim pristupom"></p>
 
 *Dva korisnika u istoj mreži: svaki može pristupiti samo poslužitelju koji mu politika dopušta, a pingovi prema drugom poslužitelju ostaju bez odgovora.*
 
-![Pravila toka na switchu](/content/projects/sdn_ztn_imunes/flow_rules.png)
+<p class="shot"><img src="/content/projects/sdn_ztn_imunes/flow_rules.png" alt="Pravila toka na switchu"></p>
 
 *Pravila koja je kontroler instalirao na jednom od switcheva.*
 
 **3. Promjena pristupa uživo.** Politikama se upravlja u web sučelju Policy Manager. Ovdje administrator mijenja pristup korisnika testuser prema Lab Serveru u zabranu:
 
-![Politika promijenjena u zabranu u Policy Manageru](/content/projects/sdn_ztn_imunes/policy_manager_deny.png)
+<p class="shot"><img src="/content/projects/sdn_ztn_imunes/policy_manager_deny.png" alt="Politika promijenjena u zabranu u Policy Manageru"></p>
 
 Policy API odmah obavještava kontroler, koji prepisuje postojeća pravila na switchevima:
 
-![Kontroler prima promjenu politike](/content/projects/sdn_ztn_imunes/policy_update.png)
+<p class="shot"><img src="/content/projects/sdn_ztn_imunes/policy_update.png" alt="Kontroler prima promjenu politike"></p>
 
 Veza korisnika testuser prema Lab Serveru odmah prestaje, bez ponovnog spajanja ili ponovnog pokretanja:
 
-![Ping ne prolazi nakon promjene politike](/content/projects/sdn_ztn_imunes/ping_failed.png)
+<p class="shot"><img src="/content/projects/sdn_ztn_imunes/ping_failed.png" alt="Ping ne prolazi nakon promjene politike"></p>
 
 ---
 

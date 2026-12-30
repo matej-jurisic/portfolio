@@ -12,7 +12,7 @@
 _Studeni 2023. – danas · React, TypeScript, ASP.NET Core, MS SQL Server, xUnit, IIS_
 
 -   Razvoj sustava za upravljanje i nadzor regulacije prometa i pristupa željezničkoj infrastrukturi.
--   Razvio module za formiranje, manevriranje i vožnju vlakova kroz koje se provodi preko 1000 vlakova dnevno, s brojnim funkcionalnostima ovisnima o korisničkim ulogama.
+-   Razvio module za formiranje, manevriranje i vožnju vlakova koji obrađuju preko 1000 vlakova dnevno, s brojnim funkcionalnostima ovisnima o korisničkim ulogama.
 -   Zajedno s klijentima donosio odluke kojima su poboljšani UX i rad sustava.
 
 ---
@@ -50,7 +50,7 @@ Sa studentskim timom razvio sam audio sustav za koncerte na Qt Bridgesu. Bio sam
 ### [Operum](https://matejjurisic.from.hr/projects/operum) · [operum.app](https://operum.app)
 _.NET, PostgreSQL, React, Docker, Prometheus, Grafana_
 
-Aplikacija za praćenje podataka s prilagodljivim trackerima, izračunatim poljima, dashboardima, analitikom i integracijama s vanjskim servisima. Razvijena E2E, uz automatizirani deployment na VPS.
+Aplikacija za praćenje podataka s prilagodljivim trackerima, izračunatim poljima, dashboardima, analitikom i integracijama s vanjskim servisima. Samostalno razvijena od početka do kraja, uz automatizirani deployment na VPS.
 
 ### [SDN Zero Trust mreža](https://matejjurisic.from.hr/projects/sdn_ztn_imunes)
 _Ryu, Open vSwitch, hostapd, FreeRADIUS, ASP.NET Core_

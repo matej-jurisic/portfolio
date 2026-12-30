@@ -10,7 +10,7 @@
 
 [LVGL](https://lvgl.io/) je C biblioteka otvorenog koda za izradu grafičkih sučelja na mikrokontrolerima. [ULX3S](https://radiona.org/ulx3s/) je FPGA pločica otvorenog koda koju su razvili Radiona.org i FER, a [F32C](https://github.com/f32c/f32c) je 32-bitna softverska procesorska jezgra koja na njoj izvršava C kod. LVGL nije radio na ovoj platformi, pa je cilj rada bio napisati potrebne upravljačke funkcije za hardver i sakriti ih iza jednostavnog API-ja.
 
-Rezultat je `lvgl_f32c.h`. Za prikaz LVGL sučelja dovoljna su tri poziva:
+Rezultat je `lvgl_f32c.h`. Za prikaz LVGL sučelja dovoljno je nekoliko linija koda:
 
 ```c
 lv_f32c_init();
@@ -24,7 +24,7 @@ while (1) {
 }
 ```
 
-![LVGL na pločici ULX3S s prikazom performansi](/content/projects/lvgl_f32c/demo.jpg)
+<p class="shot"><img src="/content/projects/lvgl_f32c/demo.jpg" alt="LVGL na pločici ULX3S s prikazom performansi"></p>
 
 *LVGL primjer na pločici ULX3S preko HDMI-ja, s ugrađenim prikazom FPS-a i zauzeća memorije.*
 
@@ -36,7 +36,7 @@ while (1) {
     LVGL crta izravno u spremnik u SDRAM memoriji iz kojeg čita video kontroler pločice. Kad je slika gotova, upravljačka funkcija samo usmjeri DMA video kontrolera na nju, pa se pikseli nikad ne kopiraju.
 
 -   **Bez treperenja uz tri spremnika**:
-    Crtanje u spremnik koji je trenutno na zaslonu uzrokuje treperenje. LVGL izmjenjuje dva F32C spremnika i dodatni LVGL spremnik, pa nikad ne crta u sliku koja se prikazuje.
+    Crtanje u spremnik koji je trenutno na zaslonu uzrokuje treperenje. LVGL izmjenjuje tri spremnika, dva iz F32C-a i jedan vlastiti, pa nikad ne crta u sliku koja se prikazuje.
 
 -   **Prekid tajmera svake 1 ms**:
     LVGL mora znati koliko je vremena prošlo. Umjesto radnog čekanja, CPU registri COUNT i COMPARE generiraju prekid svake milisekunde, a procesor između prekida miruje.
@@ -49,7 +49,7 @@ while (1) {
 
 Ispravio sam i upozorenja prevoditelja koja se javljaju u dva LVGL primjera kad je logiranje isključeno.
 
-<img src="/content/projects/lvgl_f32c/architecture.png" alt="Arhitektura LVGL aplikacije na ULX3S" style="max-width: 520px">
+<p class="shot"><img src="/content/projects/lvgl_f32c/architecture.png" alt="Arhitektura LVGL aplikacije na ULX3S" style="max-width: 520px"></p>
 
 *Kako LVGL_F32C povezuje LVGL s hardverom: prekid tajmera pokreće LVGL sat, a gotove slike idu na zaslon preko DMA video kontrolera.*
 
@@ -145,7 +145,7 @@ Konačni rezultat je prosječnih **28 FPS na 720p**, uz 98% iskorištenosti proc
     ./setup.sh
     ```
 
-7. Dodati LVGL_F32C u vašu kod
+7. Dodati LVGL_F32C u vaš kod
 
     ```c
     #include "lvgl_f32c.h"

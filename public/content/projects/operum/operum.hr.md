@@ -12,18 +12,22 @@
 
 ## Pregled  
 
-Operum je osobna i kolaborativna aplikacija za praćenje podataka. Umjesto rada s proračunskim tablicama, definirate točno koje podatke želite pratiti, kako ih pregledavati i kako ih vizualizirati, sve na jednom mjestu.
+Operum zamjenjuje proračunske tablice koje biste inače koristili za praćenje podataka. Sami definirate što želite pratiti, a zatim nad tim podacima slažete poglede i grafove. Trackeri mogu biti privatni ili podijeljeni s drugim korisnicima.
 
-![Operum nadzorna ploča](/content/projects/operum/dashboard.png)
+<p class="shot"><img src="/content/projects/operum/dashboard.png" alt="Operum nadzorna ploča"></p>
 
-*Nadzorna ploča koja spaja trackere za zdravlje i posao: kartice s vrijednostima, linijski i stupčasti grafovi, scatter graf i kalendar.*
+*Nadzorna ploča koja spaja više trackera: kartice s trendovima, linijski graf, potrošnja po kategorijama i napredak prema ciljevima.*
 
 ---
 
 ## Značajke  
 
 -   **Prilagodljivi trackeri**:  
-    Tracker je bilo koja kolekcija podataka koji su vam važni: popis za čitanje, dnevnik treninga, baza grešaka. Sami definirate polja, a polja mogu biti izračunata iz formule poput `{End} - {Start}`, imati pametne zadane vrijednosti ili povezivati unose iz drugog trackera.
+    Tracker je bilo koja kolekcija podataka: popis za čitanje, dnevnik treninga, baza grešaka. Sami definirate polja, a polja mogu biti izračunata iz formule poput `{End} - {Start}`, imati zadane vrijednosti ili povezivati unose iz drugog trackera.
+
+<p class="shot"><img src="/content/projects/operum/tracker.png" alt="Unosi trackera"></p>
+
+*Unosi trackera, s karticama za polja, poglede, konstante i korisnike s kojima je dijeljen.*
 
 -   **Nadzorne ploče i pogledi**:  
     Spremljeni pogledi filtriraju i sortiraju podatke trackera, s dinamičkim datumima poput "danas" ili "kraj godine" pa ostaju aktualni. Nadzorne ploče su mreže grafova, tablica, filtera i gumba za brzi unos koje se slažu povlačenjem, sa zasebnim rasporedom za desktop i mobitel.
@@ -31,19 +35,15 @@ Operum je osobna i kolaborativna aplikacija za praćenje podataka. Umjesto rada 
 -   **Analitika**:  
     Linijski, stupčasti, scatter, donut, kalendarski grafovi i grafovi napretka prema cilju računaju se na zahtjev, iz jednog ili više trackera. Explore je prostor za jednokratne izračune, a svaki rezultat može se dodati na nadzornu ploču.
 
+<p class="shot"><img src="/content/projects/operum/explore.png" alt="Explore"></p>
+
+*Explore: jednokratna korelacija između dva trackera, spremna za dodavanje na nadzornu ploču.*
+
 -   **Integracije**:  
     Podaci se automatski uvoze iz intervals.icu i Firefly III. Ponovna sinkronizacija nikad ne stvara duplikate, a pristupni podaci su šifrirani.
 
 -   **Dijeljenje i obavijesti**:  
     Trackeri se mogu dijeliti s odvojenim dozvolama za uređivanje podataka i uređivanje strukture. Pravila upozorenja šalju push obavijesti kad uvjet počne vrijediti.
-
-![Unosi trackera](/content/projects/operum/tracker.png)
-
-*Unosi trackera, s karticama za polja, poglede, konstante i korisnike s kojima je dijeljen.*
-
-![Explore](/content/projects/operum/explore.png)
-
-*Explore: jednokratna korelacija između dva trackera, spremna za dodavanje na nadzornu ploču.*
 
 ---
 

@@ -60,7 +60,6 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
         technician: "Computer Technician",
         tsrb: "TŠRB",
         technicianProject: "Final project: 8-bit CPU design in Logisim",
-        fibonacciCaching: "adding caching to a recursive fibonacci function",
         saveAsPdf: "Save as PDF",
         amplifyName: "Amplify",
         amplifyDesc: "A concert and club audio system built on Qt Bridges.",
@@ -145,7 +144,6 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
         tsrb: "TŠRB",
         technicianProject:
             "Završni rad: Implementacija 8-bitnog procesora u Logisimu",
-        fibonacciCaching: "dodavanje cachea rekurzivnoj fibonacci funkciji",
         saveAsPdf: "Spremi kao PDF",
         amplifyName: "Amplify",
         amplifyDesc:
